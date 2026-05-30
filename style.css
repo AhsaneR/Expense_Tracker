@@ -1,0 +1,168 @@
+/* ===== Design tokens (shared look with the other apps) ===== */
+:root {
+  --bg: #f4f1ea;
+  --surface: #fffdf8;
+  --ink: #1f1d1a;
+  --muted: #8a847a;
+  --line: #e4ded2;
+  --accent: #0f766e;
+  --accent-soft: #d7ece9;
+  --income: #1f7a4d;
+  --expense: #b4452f;
+  --radius: 14px;
+  --shadow: 0 18px 40px -24px rgba(31, 29, 26, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%, #faf7f0 0%, transparent 45%),
+    var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 44px 18px;
+}
+
+.app { width: 100%; max-width: 560px; }
+
+.app__header { text-align: center; margin-bottom: 24px; }
+.app__title {
+  font-family: "Fraunces", serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.app__subtitle { color: var(--muted); margin-top: 4px; }
+
+/* ===== Shared card look ===== */
+.summary, .form, .chart-card, .history {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 24px 26px;
+  margin-bottom: 18px;
+}
+
+/* ===== Balance summary ===== */
+.balance { text-align: center; margin-bottom: 20px; }
+.balance__label { display: block; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.balance__value {
+  font-family: "Fraunces", serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  display: block;
+  margin-top: 4px;
+}
+
+.summary__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat {
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+}
+.stat--in  { background: #e3f1ea; }
+.stat--out { background: #f7e7e2; }
+.stat__label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+.stat__value { font-weight: 700; font-size: 1.15rem; }
+.stat--in .stat__value  { color: var(--income); }
+.stat--out .stat__value { color: var(--expense); }
+
+/* ===== Form ===== */
+.form__title, .chart-card__title, .history__title {
+  font-family: "Fraunces", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.field {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  margin-bottom: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.add-btn {
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  padding: 13px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.2s, transform 0.15s;
+}
+.add-btn:hover { background: #0c5d56; }
+.add-btn:active { transform: scale(0.98); }
+
+.form__error { color: var(--expense); font-size: 0.88rem; margin-top: 10px; text-align: center; }
+
+/* ===== Chart ===== */
+.chart-card__body { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; justify-content: center; }
+.donut { width: 150px; height: 150px; flex-shrink: 0; }
+.donut text {
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.legend { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 150px; }
+.legend__item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.legend__dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.legend__name { flex: 1; }
+.legend__amount { font-weight: 700; }
+.chart-card__empty { color: var(--muted); text-align: center; font-style: italic; padding: 14px 0; }
+
+/* ===== History ===== */
+.tx-list { list-style: none; }
+.tx {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line);
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+
+.tx__info { flex: 1; }
+.tx__desc { font-weight: 500; }
+.tx__cat { font-size: 0.8rem; color: var(--muted); }
+.tx__amount { font-weight: 700; }
+.tx__amount.is-income  { color: var(--income); }
+.tx__amount.is-expense { color: var(--expense); }
+.tx__delete {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.tx__delete:hover { color: var(--expense); background: #f7e9e5; }
+
+.history__empty { color: var(--muted); text-align: center; font-style: italic; padding: 14px 0; }
+
+@media (max-width: 480px) {
+  .app__title { font-size: 2.1rem; }
+  .balance__value { font-size: 2.3rem; }
+}

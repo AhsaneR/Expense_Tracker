@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendWise — Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">SpendWise</h1>
+      <p class="app__subtitle">Track your income and spending.</p>
+    </header>
+
+    <!-- Balance summary -->
+    <section class="summary">
+      <div class="balance">
+        <span class="balance__label">Current Balance</span>
+        <span class="balance__value" id="balance">$0.00</span>
+      </div>
+      <div class="summary__row">
+        <div class="stat stat--in">
+          <span class="stat__label">Income</span>
+          <span class="stat__value" id="totalIncome">$0.00</span>
+        </div>
+        <div class="stat stat--out">
+          <span class="stat__label">Expenses</span>
+          <span class="stat__value" id="totalExpense">$0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add transaction form -->
+    <section class="form">
+      <h2 class="form__title">Add Transaction</h2>
+      <input type="text" id="descInput" class="field" placeholder="Description (e.g. Groceries)" autocomplete="off" />
+      <div class="form__row">
+        <input type="number" id="amountInput" class="field" placeholder="Amount" min="0" step="0.01" />
+        <select id="typeInput" class="field">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <select id="categoryInput" class="field">
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Bills">Bills</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Other">Other</option>
+      </select>
+      <button id="addBtn" class="add-btn">Add Transaction</button>
+      <p class="form__error" id="formError" hidden></p>
+    </section>
+
+    <!-- Spending breakdown chart -->
+    <section class="chart-card">
+      <h2 class="chart-card__title">Spending by Category</h2>
+      <div class="chart-card__body" id="chartBody">
+        <!-- doughnut + legend injected by JavaScript -->
+      </div>
+      <p class="chart-card__empty" id="chartEmpty">Add an expense to see the breakdown.</p>
+    </section>
+
+    <!-- Transaction history -->
+    <section class="history">
+      <h2 class="history__title">History</h2>
+      <ul class="tx-list" id="txList"></ul>
+      <p class="history__empty" id="historyEmpty">No transactions yet.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
